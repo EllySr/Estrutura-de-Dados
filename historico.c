@@ -27,6 +27,12 @@ int registrarEvento(Historico* historico, const char* tipo, int codigoAtividade,
         return 0;
     }
 
+    // Verifica se o tipo cabe no espaço disponível
+    if (tipo == NULL || strlen(tipo) >= sizeof(novo->tipo)) {
+        free(novo);
+        return 0;
+    }
+
     // Copia o tipo do evento
     strcpy(novo->tipo, tipo);
 
@@ -72,7 +78,7 @@ void imprimirHistorico(const Historico* historico) {
     // Para contar a quantidade de eventos que tem
     int quantidade = 0;
 
-    while (atual->prox != NULL) {
+    while (atual != NULL) {
         quantidade++;
         atual = atual->prox;
     }
@@ -97,7 +103,7 @@ void imprimirHistorico(const Historico* historico) {
 
 void liberarHistorico(Historico* historico) {
     // Ponteiro para percorrer o histórico
-    NoHistorico* atual = historico->inicio;
+    const NoHistorico* atual = historico->inicio;
 
     // Ponteiro para guardar o próximo evento
     NoHistorico* proximo;

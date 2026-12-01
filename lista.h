@@ -12,6 +12,7 @@ typedef struct {
     NoLista* fim;
 } Lista;
 
+// Funções da Lista
 void inicializarLista(Lista* lista);
 
 int listaVazia(const Lista* lista);
