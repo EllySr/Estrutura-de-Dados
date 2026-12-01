@@ -39,13 +39,13 @@ int registrarEvento(Historico* historico, const char* tipo, int codigoAtividade,
     // Armazena o código da atividade
     novo->codigoAtividade = codigoAtividade;
 
-    // Armazena a matrícula do estudante
+    // Armazena a matricula do estudante
     novo->matricula = matricula;
 
     // Define o número de sequência do evento
     novo->sequencia = historico->proximaSequencia;
 
-    // Como será o último evento, seu próximo será NULL
+    // Como será o ultimo evento, seu proximo será NULL
     novo->prox = NULL;
 
     // Verifica se o histórico está vazio
@@ -57,14 +57,14 @@ int registrarEvento(Historico* historico, const char* tipo, int codigoAtividade,
     }
     else {
 
-        // Liga o último evento ao novo evento
+        // Liga o ultimo evento ao novo evento
         historico->fim->prox = novo;
 
         // Atualiza o ponteiro fim
         historico->fim = novo;
     }
 
-    // Incrementa a sequência para o próximo evento
+    // Incrementa a sequência para o proximo evento
     historico->proximaSequencia++;
 
     return 1;
@@ -72,7 +72,7 @@ int registrarEvento(Historico* historico, const char* tipo, int codigoAtividade,
 
 
 void imprimirHistorico(const Historico* historico) {
-    // Ponteiro para percorrer o historico
+    // Ponteiro para percorrer o histórico
     NoHistorico* atual = historico->inicio;
 
     // Para contar a quantidade de eventos que tem
@@ -86,10 +86,10 @@ void imprimirHistorico(const Historico* historico) {
     // Imprime a quantidade de eventos
     printf("HISTORICO %d\n", quantidade);
 
-    // Volta para o início do histórico
+    // Volta para o inicio do historico
     atual = historico->inicio;
 
-    // Percorre o histórico imprimindo cada evento
+    // Percorre o historico imprimindo cada evento
     while (atual != NULL) {
         printf("EVENTO %d %s %d %d\n",
             atual->sequencia,
