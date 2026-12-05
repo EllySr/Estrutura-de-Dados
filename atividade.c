@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "atividade.h"
+#include "fila.h"
 
 Atividade* criarAtividade(const int codigo, const char* titulo, int capacidade) {
     Atividade* novaAtividade = malloc(sizeof(Atividade));
@@ -18,6 +19,15 @@ Atividade* criarAtividade(const int codigo, const char* titulo, int capacidade) 
 
     inicializarLista(&novaAtividade->inscritos);
 
+    // Cria a fila de espera
+    novaAtividade->espera = criarFila();
+
+    if (novaAtividade->espera == NULL) {
+        liberarLista(&novaAtividade->inscritos);
+        free(novaAtividade);
+        return NULL;
+    }
+
     return novaAtividade;
 }
 
@@ -26,9 +36,12 @@ void destruirAtividade(Atividade* atividade) {
         return;
     }
 
-    // Libera os estudantes da lista de inscritos
+    // Libera os estudantes inscritos
     liberarLista(&atividade->inscritos);
 
-    // Libera a memória da atividade
+    // Libera a fila de espera
+    destruirFila(atividade->espera);
+
+    // Libera a atividade
     free(atividade);
 }
